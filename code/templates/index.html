@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantMonitor | Farm Overview</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            PlantMonitor
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Dashboard</a>
+
+            <a href="/analysis">Analysis</a>
+
+            <a href="/weather-page">Weather</a>
+
+            <a href="/about">About</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main>
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Farm Overview</h1>
+
+                <p>
+                    Monitor your plant environment in real time.
+                </p>
+
+            </div>
+
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Online
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             SENSOR CARDS
+        ========================== -->
+
+        <div class="dashboard">
+
+
+            <!-- TEMPERATURE -->
+
+            <div class="card">
+
+                <h2>Temperature</h2>
+
+                <p>
+                    <span id="temperature">--</span>°C
+                </p>
+
+                <div class="metric-subtitle">
+                    Current environment
+                </div>
+
+            </div>
+
+
+
+            <!-- HUMIDITY -->
+
+            <div class="card">
+
+                <h2>Humidity</h2>
+
+                <p>
+                    <span id="humidity">--</span>%
+                </p>
+
+                <div class="metric-subtitle">
+                    Atmospheric humidity
+                </div>
+
+            </div>
+
+
+
+            <!-- SOIL MOISTURE -->
+
+            <div class="card">
+
+                <h2>Soil Moisture</h2>
+
+                <p>
+                    <span id="soilmoisture">--</span>%
+                </p>
+
+                <div class="metric-subtitle">
+                    Root-zone moisture
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             LOWER SECTION
+        ========================== -->
+
+        <div class="lower-grid">
+
+
+            <!-- PLANT HEALTH -->
+
+            <div class="health-card">
+
+                <h2>Plant Health</h2>
+
+                <p id="plant-health">
+                    Checking...
+                </p>
+
+                <p class="health-description">
+
+                    Current plant health assessment based on
+                    available monitoring data.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- SYSTEM INFORMATION -->
+
+            <div class="info-card">
+
+                <h2>System Information</h2>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Monitoring
+                    </span>
+
+                    <span class="info-value">
+                        Active
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Sensor update
+                    </span>
+
+                    <span class="info-value">
+                        Every 3 sec
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        Data source
+                    </span>
+
+                    <span class="info-value">
+                        ESP32
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="/static/script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantMonitor | Weather</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            PlantMonitor
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Dashboard</a>
+
+            <a href="/analysis">Analysis</a>
+
+            <a href="/weather-page">Weather</a>
+
+            <a href="/about">About</a>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Farm Weather</h1>
+
+                <p>
+                    Weather conditions and forecast for your farm.
+                </p>
+
+            </div>
+
+            <div class="location-badge">
+                Madanapalle, Andhra Pradesh
+            </div>
+
+        </div>
+
+
+        <!-- CURRENT WEATHER -->
+
+        <div class="section-label">
+            CURRENT CONDITIONS
+        </div>
+
+
+        <div class="weather-container">
+
+
+            <div class="card weather-card">
+
+                <h2>Temperature</h2>
+
+                <p>
+                    <span id="weather-temperature">--</span>°C
+                </p>
+
+                <div class="metric-subtitle">
+                    Current temperature
+                </div>
+
+            </div>
+
+
+            <div class="card weather-card">
+
+                <h2>Humidity</h2>
+
+                <p>
+                    <span id="weather-humidity">--</span>%
+                </p>
+
+                <div class="metric-subtitle">
+                    Relative humidity
+                </div>
+
+            </div>
+
+
+            <div class="card weather-card">
+
+                <h2>Precipitation</h2>
+
+                <p>
+                    <span id="weather-rain">--</span> mm
+                </p>
+
+                <div class="metric-subtitle">
+                    Current precipitation
+                </div>
+
+            </div>
+
+
+            <div class="card weather-card">
+
+                <h2>Wind</h2>
+
+                <p>
+                    <span id="weather-wind">--</span> km/h
+                </p>
+
+                <div class="metric-subtitle">
+                    Wind speed
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- CONDITION -->
+
+        <div class="weather-condition-card">
+
+            <div>
+
+                <div class="section-label">
+                    CURRENT CONDITION
+                </div>
+
+                <h2 id="weather-condition">
+                    Loading...
+                </h2>
+
+            </div>
+
+            <div class="condition-note">
+                Live weather data
+            </div>
+
+        </div>
+
+
+        <!-- FORECAST -->
+
+        <div class="section-header">
+
+            <div>
+
+                <div class="section-label">
+                    OUTLOOK
+                </div>
+
+                <h2>5-Day Forecast</h2>
+
+            </div>
+
+        </div>
+
+
+        <div id="forecast" class="forecast-container"></div>
+
+
+    </main>
+
+
+    <script src="/static/weather.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlantMonitor | Analysis</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            PlantMonitor
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Dashboard</a>
+
+            <a href="/analysis">Analysis</a>
+
+            <a href="/weather-page">Weather</a>
+
+            <a href="/about">About</a>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>Plant Analysis</h1>
+
+                <p>
+                    Computer vision insights from your plant imagery.
+                </p>
+
+            </div>
+
+            <div class="location-badge">
+                ESP32-CAM
+            </div>
+
+        </div>
+
+
+        <!-- ANALYSIS AREA -->
+
+        <div class="analysis-grid">
+
+
+            <!-- IMAGE -->
+
+            <div class="image-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="section-label">
+                            LATEST IMAGE
+                        </div>
+
+                        <h2>Plant Camera</h2>
+
+                    </div>
+
+                    <span class="camera-status">
+                        Camera offline
+                    </span>
+
+                </div>
+
+
+                <div class="camera-placeholder">
+
+                    <div class="camera-icon">
+                        +
+                    </div>
+
+                    <h3>No image available</h3>
+
+                    <p>
+                        Connect the ESP32-CAM to view the latest
+                        plant image here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RESULTS -->
+
+            <div class="analysis-results">
+
+                <div class="section-label">
+                    ANALYSIS RESULTS
+                </div>
+
+                <h2>Plant condition</h2>
+
+
+                <div class="health-result">
+
+                    <div class="health-indicator">
+                        Healthy
+                    </div>
+
+                    <div>
+
+                        <strong>92%</strong>
+
+                        <span>
+                            confidence
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <div>
+
+                        <span class="result-label">
+                            Foliage coverage
+                        </span>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill"
+                                style="width: 64%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <strong>64%</strong>
+
+                </div>
+
+
+                <div class="result-row">
+
+                    <div>
+
+                        <span class="result-label">
+                            Visible damage
+                        </span>
+
+                        <div class="progress-bar">
+
+                            <div
+                                class="progress-fill damage"
+                                style="width: 7%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <strong>7%</strong>
+
+                </div>
+
+
+                <div class="analysis-note">
+
+                    Current results are based on the latest
+                    available plant image.
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- EXPLANATION -->
+
+        <div class="info-card analysis-info">
+
+            <h2>How plant analysis works</h2>
+
+            <p>
+
+                The ESP32-CAM captures an image of the plant.
+                Python and OpenCV process the image to identify
+                foliage and visible signs of damage. The resulting
+                measurements are then displayed here.
+
+            </p>
+
+        </div>
+
+
+    </main>
+
+</body>
+
+</html>
