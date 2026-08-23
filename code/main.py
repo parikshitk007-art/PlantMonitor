@@ -3,7 +3,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import requests
-from leafdetector import analyze_image
+from code.leafdetector import analyze_image
 
 class sensorData(BaseModel):
     temperature: float
