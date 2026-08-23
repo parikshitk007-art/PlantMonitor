@@ -3,7 +3,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import requests
-
+from leafdetector import analyze_image
 
 class sensorData(BaseModel):
     temperature: float
@@ -41,23 +41,54 @@ def get_sensors():
 # CAMERA DATA
 # ============================================================
 
+# ============================================================
+# CAMERA DATA
+# ============================================================
+
 latest_camera_image = None
+
+latest_analysis = {}
 
 
 @app.post("/camera")
 async def receive_camera(request: Request):
+
     global latest_camera_image
+    global latest_analysis
 
     image_data = await request.body()
 
     if not image_data:
         return {"message": "No image received"}
 
+    # Store the ORIGINAL image
     latest_camera_image = image_data
+
+    # Process image using OpenCV
+    try:
+
+        latest_analysis = analyze_image(image_data)
+
+        print("Camera image analyzed:")
+        print(latest_analysis)
+
+    except Exception as e:
+
+        print("Image analysis failed:", e)
+
+        latest_analysis = {
+            "condition": "Analysis Failed",
+            "foliage_percentage": 0,
+            "damage_percentage": 0,
+            "foliage_pixels": 0,
+            "damage_pixels": 0,
+            "foliage_contours": 0
+        }
 
     return {
         "message": "Image received",
-        "size": len(image_data)
+        "size": len(image_data),
+        "analysis": latest_analysis
     }
 
 
@@ -76,6 +107,10 @@ def get_latest_camera_image():
     )
 
 
+@app.get("/camera/analysis")
+def get_camera_analysis():
+
+    return latest_analysis
 # ============================================================
 # PAGES
 # ============================================================

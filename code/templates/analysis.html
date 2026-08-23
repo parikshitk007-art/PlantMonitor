@@ -15,8 +15,6 @@
 
 <body>
 
-    <!-- NAVBAR -->
-
     <nav class="navbar">
 
         <div class="logo">
@@ -40,8 +38,6 @@
 
     <main>
 
-        <!-- HEADER -->
-
         <div class="page-header">
 
             <div>
@@ -61,12 +57,10 @@
         </div>
 
 
-        <!-- ANALYSIS AREA -->
-
         <div class="analysis-grid">
 
 
-            <!-- IMAGE -->
+            <!-- ORIGINAL CAMERA IMAGE -->
 
             <div class="image-panel">
 
@@ -82,33 +76,27 @@
 
                     </div>
 
-                    <span class="camera-status">
-                        Camera offline
+                    <span class="camera-status" id="camera-status">
+                        Checking...
                     </span>
 
                 </div>
 
 
-                <div class="camera-placeholder">
+                <div class="camera-placeholder" id="camera-container">
 
-                    <div class="camera-icon">
-                        +
-                    </div>
-
-                    <h3>No image available</h3>
-
-                    <p>
-                        Connect the ESP32-CAM to view the latest
-                        plant image here.
-                    </p>
+                    <img
+                        id="plant-image"
+                        alt="Latest plant image"
+                        style="width: 100%; height: auto; display: block;"
+                    >
 
                 </div>
 
             </div>
 
 
-
-            <!-- RESULTS -->
+            <!-- ANALYSIS RESULTS -->
 
             <div class="analysis-results">
 
@@ -121,18 +109,10 @@
 
                 <div class="health-result">
 
-                    <div class="health-indicator">
-                        Healthy
-                    </div>
-
-                    <div>
-
-                        <strong>92%</strong>
-
-                        <span>
-                            confidence
-                        </span>
-
+                    <div
+                        class="health-indicator"
+                        id="condition">
+                        Checking...
                     </div>
 
                 </div>
@@ -150,14 +130,17 @@
 
                             <div
                                 class="progress-fill"
-                                style="width: 64%;">
+                                id="foliage-bar"
+                                style="width: 0%;">
                             </div>
 
                         </div>
 
                     </div>
 
-                    <strong>64%</strong>
+                    <strong id="foliage">
+                        --%
+                    </strong>
 
                 </div>
 
@@ -174,32 +157,32 @@
 
                             <div
                                 class="progress-fill damage"
-                                style="width: 7%;">
+                                id="damage-bar"
+                                style="width: 0%;">
                             </div>
 
                         </div>
 
                     </div>
 
-                    <strong>7%</strong>
+                    <strong id="damage">
+                        --%
+                    </strong>
 
                 </div>
 
 
                 <div class="analysis-note">
 
-                    Current results are based on the latest
-                    available plant image.
+                    Results are generated from the latest
+                    plant image using Python and OpenCV.
 
                 </div>
 
             </div>
 
-
         </div>
 
-
-        <!-- EXPLANATION -->
 
         <div class="info-card analysis-info">
 
@@ -208,9 +191,10 @@
             <p>
 
                 The ESP32-CAM captures an image of the plant.
-                Python and OpenCV process the image to identify
-                foliage and visible signs of damage. The resulting
-                measurements are then displayed here.
+                The original image is displayed here while
+                Python and OpenCV process the image in the
+                backend to calculate foliage coverage and
+                visible damage.
 
             </p>
 
@@ -218,6 +202,97 @@
 
 
     </main>
+
+
+    <script>
+
+        async function updateAnalysis() {
+
+            try {
+
+                const response =
+                    await fetch("/camera/analysis", {
+                        cache: "no-store"
+                    });
+
+                const data = await response.json();
+
+
+                document.getElementById("condition")
+                    .textContent = data.condition;
+
+
+                document.getElementById("foliage")
+                    .textContent =
+                    data.foliage_percentage + "%";
+
+
+                document.getElementById("damage")
+                    .textContent =
+                    data.damage_percentage + "%";
+
+
+                document.getElementById("foliage-bar")
+                    .style.width =
+                    Math.min(data.foliage_percentage, 100) + "%";
+
+
+                document.getElementById("damage-bar")
+                    .style.width =
+                    Math.min(data.damage_percentage, 100) + "%";
+
+
+            } catch (error) {
+
+                console.log("Analysis unavailable:", error);
+
+            }
+        }
+
+
+        function refreshImage() {
+
+            const image =
+                document.getElementById("plant-image");
+
+            image.src =
+                "/camera/latest?t=" + Date.now();
+
+
+            image.onload = function () {
+
+                document.getElementById("camera-status")
+                    .textContent = "Camera Online";
+
+            };
+
+
+            image.onerror = function () {
+
+                document.getElementById("camera-status")
+                    .textContent = "Camera Offline";
+
+            };
+
+        }
+
+
+        updateAnalysis();
+
+        refreshImage();
+
+
+        // Check analysis every 5 seconds
+
+        setInterval(updateAnalysis, 5000);
+
+
+        // Refresh original camera image every 30 seconds
+
+        setInterval(refreshImage, 30000);
+
+    </script>
+
 
 </body>
 

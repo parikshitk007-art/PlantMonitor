@@ -30,3 +30,20 @@ setInterval(() => {
     getSensors();
 }, 3000);
 
+function refreshImage() {
+
+    const image = document.getElementById("plant-image");
+
+    image.src = "/camera/latest?t=" + Date.now();
+
+    image.onload = function () {
+        document.getElementById("camera-status").textContent =
+            "Camera Online";
+    };
+
+    image.onerror = function () {
+        document.getElementById("camera-status").textContent =
+            "Camera Offline";
+    };
+}
+
