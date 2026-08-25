@@ -24,22 +24,24 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 # ============================================================
-# SENSOR DATA
+# DEMO SWITCHES
 # ============================================================
 
-# ============================================================
-# DEMO MODE
-# ============================================================
-#
-# True  = generate simulated sensor values
-# False = use real ESP32 sensor values
-#
-# Change ONLY this value for the demo.
-#
-# ============================================================
+# True  = simulated sensor values
+# False = real ESP32 sensor values
 
 DEMO = True
 
+
+# True  = use demo_plant.png
+# False = use ESP32-CAM
+
+CAMERA_DEMO = True
+
+
+# ============================================================
+# SENSOR DATA
+# ============================================================
 
 latest_sensor_data = {}
 
@@ -59,10 +61,6 @@ def get_sensors():
 
     if DEMO:
 
-        # ----------------------------------------------------
-        # TEMPORARY DEMO VALUES
-        # ----------------------------------------------------
-
         return {
             "temperature": round(random.uniform(26.0, 32.0), 1),
             "humidity": round(random.uniform(60.0, 90.0), 1),
@@ -70,10 +68,6 @@ def get_sensors():
         }
 
     else:
-
-        # ----------------------------------------------------
-        # REAL ESP32 VALUES
-        # ----------------------------------------------------
 
         return latest_sensor_data
 
@@ -83,9 +77,57 @@ def get_sensors():
 # ============================================================
 
 latest_camera_image = None
-
 latest_analysis = {}
 
+
+# ============================================================
+# LOAD DEMO CAMERA IMAGE
+# ============================================================
+
+def load_demo_camera():
+
+    global latest_camera_image
+    global latest_analysis
+
+    try:
+
+        with open("demo_plant.png", "rb") as image_file:
+
+            image_data = image_file.read()
+
+        latest_camera_image = image_data
+
+        latest_analysis = analyze_image(image_data)
+
+        print("===================================")
+        print("DEMO CAMERA IMAGE LOADED")
+        print("Image size:", len(image_data), "bytes")
+        print("Analysis:", latest_analysis)
+        print("===================================")
+
+        return True
+
+    except Exception as e:
+
+        print("Demo camera image failed:", e)
+
+        latest_camera_image = None
+
+        latest_analysis = {
+            "condition": "Analysis Failed",
+            "foliage_percentage": 0,
+            "damage_percentage": 0,
+            "foliage_pixels": 0,
+            "damage_pixels": 0,
+            "foliage_contours": 0
+        }
+
+        return False
+
+
+# ============================================================
+# RECEIVE ESP32-CAM IMAGE
+# ============================================================
 
 @app.post("/camera")
 async def receive_camera(request: Request):
@@ -93,15 +135,36 @@ async def receive_camera(request: Request):
     global latest_camera_image
     global latest_analysis
 
+    # --------------------------------------------------------
+    # CAMERA DEMO MODE
+    # --------------------------------------------------------
+
+    if CAMERA_DEMO:
+
+        load_demo_camera()
+
+        return {
+            "message": "Camera demo mode active",
+            "analysis": latest_analysis
+        }
+
+
+    # --------------------------------------------------------
+    # REAL ESP32-CAM MODE
+    # --------------------------------------------------------
+
     image_data = await request.body()
 
     if not image_data:
-        return {"message": "No image received"}
 
-    # Store the ORIGINAL image
+        return {
+            "message": "No image received"
+        }
+
+    # Store original image
     latest_camera_image = image_data
 
-    # Process image using OpenCV
+    # Process using OpenCV
     try:
 
         latest_analysis = analyze_image(image_data)
@@ -129,10 +192,22 @@ async def receive_camera(request: Request):
     }
 
 
+# ============================================================
+# LATEST CAMERA IMAGE
+# ============================================================
+
 @app.get("/camera/latest")
 def get_latest_camera_image():
 
+    # If using demo mode, make sure demo image is loaded
+    if CAMERA_DEMO:
+
+        if latest_camera_image is None:
+
+            load_demo_camera()
+
     if latest_camera_image is None:
+
         return Response(
             content=b"",
             status_code=404
@@ -140,12 +215,23 @@ def get_latest_camera_image():
 
     return Response(
         content=latest_camera_image,
-        media_type="image/jpeg"
+        media_type="image/png" if CAMERA_DEMO else "image/jpeg"
     )
 
 
+# ============================================================
+# CAMERA ANALYSIS
+# ============================================================
+
 @app.get("/camera/analysis")
 def get_camera_analysis():
+
+    # If using demo mode, make sure analysis exists
+    if CAMERA_DEMO:
+
+        if not latest_analysis:
+
+            load_demo_camera()
 
     return latest_analysis
 
@@ -156,7 +242,10 @@ def get_camera_analysis():
 
 @app.get("/")
 def home():
-    return FileResponse("templates/index.html")
+
+    return FileResponse(
+        "templates/index.html"
+    )
 
 
 @app.get("/health")
@@ -171,7 +260,9 @@ def get_health():
 @app.get("/analysis")
 def analysis():
 
-    return FileResponse("templates/analysis.html")
+    return FileResponse(
+        "templates/analysis.html"
+    )
 
 
 # ============================================================
@@ -202,7 +293,9 @@ def get_weather():
 @app.get("/weather-page")
 def weather_page():
 
-    return FileResponse("templates/weather.html")
+    return FileResponse(
+        "templates/weather.html"
+    )
 
 
 # ============================================================
@@ -212,4 +305,6 @@ def weather_page():
 @app.get("/about")
 def about():
 
-    return FileResponse("templates/about.html")
+    return FileResponse(
+        "templates/about.html"
+    )
