@@ -15,7 +15,9 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- =========================
+         NAVBAR
+    ========================== -->
 
     <nav class="navbar">
 
@@ -38,9 +40,13 @@
     </nav>
 
 
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
     <main>
 
-        <!-- HEADER -->
+        <!-- PAGE HEADER -->
 
         <div class="page-header">
 
@@ -61,7 +67,9 @@
         </div>
 
 
-        <!-- CURRENT WEATHER -->
+        <!-- =========================
+             CURRENT CONDITIONS
+        ========================== -->
 
         <div class="section-label">
             CURRENT CONDITIONS
@@ -70,6 +78,8 @@
 
         <div class="weather-container">
 
+
+            <!-- TEMPERATURE -->
 
             <div class="card weather-card">
 
@@ -86,6 +96,8 @@
             </div>
 
 
+            <!-- HUMIDITY -->
+
             <div class="card weather-card">
 
                 <h2>Humidity</h2>
@@ -101,6 +113,8 @@
             </div>
 
 
+            <!-- PRECIPITATION -->
+
             <div class="card weather-card">
 
                 <h2>Precipitation</h2>
@@ -115,6 +129,8 @@
 
             </div>
 
+
+            <!-- WIND -->
 
             <div class="card weather-card">
 
@@ -134,7 +150,9 @@
         </div>
 
 
-        <!-- CONDITION -->
+        <!-- =========================
+             CURRENT CONDITION
+        ========================== -->
 
         <div class="weather-condition-card">
 
@@ -151,13 +169,15 @@
             </div>
 
             <div class="condition-note">
-                Live weather data
+                Weather data
             </div>
 
         </div>
 
 
-        <!-- FORECAST -->
+        <!-- =========================
+             FORECAST
+        ========================== -->
 
         <div class="section-header">
 
@@ -177,8 +197,28 @@
         <div id="forecast" class="forecast-container"></div>
 
 
+        <!-- =========================
+             DATA SOURCE
+        ========================== -->
+
+        <div class="info-card analysis-info">
+
+            <p>
+                Weather information is provided for the
+                selected farm location and is used to support
+                environmental monitoring and plant-management
+                decisions.
+            </p>
+
+        </div>
+
+
     </main>
 
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
 
     <script src="/static/weather.js"></script>
 

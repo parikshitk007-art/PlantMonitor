@@ -39,6 +39,12 @@ DEMO = True
 CAMERA_DEMO = True
 
 
+# True  = use demo weather data
+# False = use Open-Meteo API
+
+WEATHER_DEMO = True
+
+
 # ============================================================
 # SENSOR DATA
 # ============================================================
@@ -92,7 +98,6 @@ def load_demo_camera():
     try:
 
         with open("demo_plant.png", "rb") as image_file:
-
             image_data = image_file.read()
 
         latest_camera_image = image_data
@@ -135,10 +140,7 @@ async def receive_camera(request: Request):
     global latest_camera_image
     global latest_analysis
 
-    # --------------------------------------------------------
     # CAMERA DEMO MODE
-    # --------------------------------------------------------
-
     if CAMERA_DEMO:
 
         load_demo_camera()
@@ -148,10 +150,7 @@ async def receive_camera(request: Request):
             "analysis": latest_analysis
         }
 
-
-    # --------------------------------------------------------
     # REAL ESP32-CAM MODE
-    # --------------------------------------------------------
 
     image_data = await request.body()
 
@@ -161,10 +160,8 @@ async def receive_camera(request: Request):
             "message": "No image received"
         }
 
-    # Store original image
     latest_camera_image = image_data
 
-    # Process using OpenCV
     try:
 
         latest_analysis = analyze_image(image_data)
@@ -199,11 +196,9 @@ async def receive_camera(request: Request):
 @app.get("/camera/latest")
 def get_latest_camera_image():
 
-    # If using demo mode, make sure demo image is loaded
     if CAMERA_DEMO:
 
         if latest_camera_image is None:
-
             load_demo_camera()
 
     if latest_camera_image is None:
@@ -226,11 +221,9 @@ def get_latest_camera_image():
 @app.get("/camera/analysis")
 def get_camera_analysis():
 
-    # If using demo mode, make sure analysis exists
     if CAMERA_DEMO:
 
         if not latest_analysis:
-
             load_demo_camera()
 
     return latest_analysis
@@ -272,23 +265,112 @@ def analysis():
 @app.get("/weather")
 def get_weather():
 
-    url = "https://api.open-meteo.com/v1/forecast"
+    # ========================================================
+    # WEATHER DEMO MODE
+    # ========================================================
 
-    params = {
-        "latitude": 13.56,
-        "longitude": 78.50,
-        "current": "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code",
-        "daily": "temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code",
-        "timezone": "auto"
-    }
+    if WEATHER_DEMO:
 
-    response = requests.get(
-        url,
-        params=params
-    )
+        return {
 
-    return response.json()
+            "current": {
 
+                "temperature_2m": 29.4,
+
+                "relative_humidity_2m": 72,
+
+                "precipitation": 0.0,
+
+                "wind_speed_10m": 11.8,
+
+                "weather_code": 2
+            },
+
+            "daily": {
+
+                "time": [
+                    "2026-08-25",
+                    "2026-08-26",
+                    "2026-08-27",
+                    "2026-08-28",
+                    "2026-08-29"
+                ],
+
+                "temperature_2m_max": [
+                    31.8,
+                    32.4,
+                    30.9,
+                    29.7,
+                    31.2
+                ],
+
+                "temperature_2m_min": [
+                    23.4,
+                    23.8,
+                    23.1,
+                    22.7,
+                    23.3
+                ],
+
+                "precipitation_sum": [
+                    0.0,
+                    1.4,
+                    4.8,
+                    7.2,
+                    0.8
+                ],
+
+                "weather_code": [
+                    2,
+                    3,
+                    61,
+                    63,
+                    2
+                ]
+            }
+        }
+
+    # ========================================================
+    # REAL OPEN-METEO MODE
+    # ========================================================
+
+    else:
+
+        url = "https://api.open-meteo.com/v1/forecast"
+
+        params = {
+
+            "latitude": 13.56,
+
+            "longitude": 78.50,
+
+            "current":
+                "temperature_2m,"
+                "relative_humidity_2m,"
+                "precipitation,"
+                "wind_speed_10m,"
+                "weather_code",
+
+            "daily":
+                "temperature_2m_max,"
+                "temperature_2m_min,"
+                "precipitation_sum,"
+                "weather_code",
+
+            "timezone": "auto"
+        }
+
+        response = requests.get(
+            url,
+            params=params
+        )
+
+        return response.json()
+
+
+# ============================================================
+# WEATHER PAGE
+# ============================================================
 
 @app.get("/weather-page")
 def weather_page():
