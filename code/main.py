@@ -3,7 +3,14 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import requests
+import random
+
 from leafdetector import analyze_image
+
+
+# ============================================================
+# SENSOR DATA MODEL
+# ============================================================
 
 class sensorData(BaseModel):
     temperature: float
@@ -20,11 +27,26 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # SENSOR DATA
 # ============================================================
 
+# ============================================================
+# DEMO MODE
+# ============================================================
+#
+# True  = generate simulated sensor values
+# False = use real ESP32 sensor values
+#
+# Change ONLY this value for the demo.
+#
+# ============================================================
+
+DEMO = True
+
+
 latest_sensor_data = {}
 
 
 @app.post("/sensors")
 def receive_sensors(data: sensorData):
+
     global latest_sensor_data
 
     latest_sensor_data = data.model_dump()
@@ -34,12 +56,27 @@ def receive_sensors(data: sensorData):
 
 @app.get("/sensors")
 def get_sensors():
-    return latest_sensor_data
 
+    if DEMO:
 
-# ============================================================
-# CAMERA DATA
-# ============================================================
+        # ----------------------------------------------------
+        # TEMPORARY DEMO VALUES
+        # ----------------------------------------------------
+
+        return {
+            "temperature": round(random.uniform(26.0, 32.0), 1),
+            "humidity": round(random.uniform(60.0, 90.0), 1),
+            "soil_moisture": round(random.uniform(35.0, 75.0), 1)
+        }
+
+    else:
+
+        # ----------------------------------------------------
+        # REAL ESP32 VALUES
+        # ----------------------------------------------------
+
+        return latest_sensor_data
+
 
 # ============================================================
 # CAMERA DATA
@@ -111,6 +148,8 @@ def get_latest_camera_image():
 def get_camera_analysis():
 
     return latest_analysis
+
+
 # ============================================================
 # PAGES
 # ============================================================
@@ -122,6 +161,7 @@ def home():
 
 @app.get("/health")
 def get_health():
+
     return {
         "status": "Healthy",
         "confidence": 92
@@ -130,8 +170,13 @@ def get_health():
 
 @app.get("/analysis")
 def analysis():
+
     return FileResponse("templates/analysis.html")
 
+
+# ============================================================
+# WEATHER API
+# ============================================================
 
 @app.get("/weather")
 def get_weather():
@@ -146,16 +191,25 @@ def get_weather():
         "timezone": "auto"
     }
 
-    response = requests.get(url, params=params)
+    response = requests.get(
+        url,
+        params=params
+    )
 
     return response.json()
 
 
 @app.get("/weather-page")
 def weather_page():
+
     return FileResponse("templates/weather.html")
 
 
+# ============================================================
+# ABOUT
+# ============================================================
+
 @app.get("/about")
 def about():
+
     return FileResponse("templates/about.html")
